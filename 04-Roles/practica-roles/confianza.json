@@ -3,8 +3,8 @@
   "Statement": [
     {
       "Effect": "Allow",
-      "Action": ["s3:GetObject"],
-      "Resource": "arn:aws:s3:::practica-isaac-1726/*"
+      "Principal": { "Service": "ec2.amazonaws.com" },
+      "Action": "sts:AssumeRole"
     }
   ]
 }
