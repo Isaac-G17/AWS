@@ -8,59 +8,21 @@ aws ec2 describe-security-groups --group-ids sg-0877bc6c75f583a27 --query "Secur
 |  DescribeSecurityGroups   |
 +----+----------------------+
 |  80|  0.0.0.0/0           |
-|  22|  161.10.131.246/32   |
+|  22|  190.71.177.60/32    |
 +----+----------------------+
 ```
-## paso 16
+## paso 16 - IP pública de la instancia
 
 ```
-aws iam get-role --role-name ec2-lector-s3
-{
-    "Role": {
-        "Path": "/",
-        "RoleName": "ec2-lector-s3",
-        "RoleId": "AROA4ZLBTY3JWFRV32NT2",
-        "Arn": "arn:aws:iam::879062402771:role/ec2-lector-s3",
-        "CreateDate": "2026-11-26T00:38:13+00:00",
-        "AssumeRolePolicyDocument": {
-            "Version": "2012-10-17",
-            "Statement": [
-                {
-                    "Effect": "Allow",
-                    "Principal": {
-                        "Service": "ec2.amazonaws.com"
-                    },                                                                                                                                                                                                   
-                    "Action": "sts:AssumeRole"
-                }
-            ]
-        },
-        "MaxSessionDuration": 3600,
-        "MaxSigninSessionDuration": 3600,
-        "RoleLastUsed": {}
-    }
-}
-```
-
-## Paso 17
+aws ec2 describe-instances --instance-ids i-030d9b05cbaa22bcf --query "Reservations[0].Instances[0].PublicIpAddress" --output text 
+18.188.97.158   
 
 ```
- aws iam get-role-policy --role-name ec2-lector-s3 --policy-name leer-reportes
-{                                                                                                                                                                                                                        
-    "RoleName": "ec2-lector-s3",
-    "PolicyName": "leer-reportes",
-    "PolicyDocument": {
-        "Version": "2012-10-17",
-        "Statement": [
-            {
-                "Effect": "Allow",
-                "Action": [
-                    "s3:GetObject"
-                ],
-                "Resource": "arn:aws:s3:::reportes-isaac-1726/*"
-            }
-        ]
-    }
-}
+
+## Paso 17 - Probar el servidor web
+
+```
+ 
 ```
 
 ## Paso 20
